@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Адам Евлоев — студент программной инженерии СПбГУ. Знакомство, образование, технические навыки и контакты.">
+    <meta name="theme-color" content="#080f24">
+    <title>Адам Евлоев — программная инженерия</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% if workshop_preview %}<link rel="stylesheet" href="{{ url_for('static', filename='behind/preview.css') }}">{% endif %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="site-logo" href="#home" aria-label="Portfolio — в начало">
+                <span class="logo-symbol" aria-hidden="true">ae</span>
+                <span>Portfolio<span class="logo-dot" aria-hidden="true">.</span></span>
+            </a>
+            <nav class="site-navigation" aria-label="Основная навигация">
+                <a href="#about">Обо мне</a>
+                <a href="#education">Образование</a>
+                <a href="#skills">Навыки</a>
+                <a href="#projects">Проекты</a>
+                {% if not static_site %}<a href="{{ url_for('magic') }}" class="navigation-magic">MAGIC</a>{% endif %}
+                <a class="navigation-contact" href="#contacts">Связаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section id="home" class="container hero-section" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <p class="eyebrow">Студент · Программная инженерия</p>
+                <h1 id="hero-title">
+                    <span class="hero-name">Адам</span>
+                    <span class="hero-surname">Евлоев</span>
+                </h1>
+                <p class="hero-description">Изучаю, как устроены технологии.<br>Учусь превращать идеи в&nbsp;код.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="https://github.com/altrum06" target="_blank" rel="noopener noreferrer">Мой GitHub</a>
+                    <a class="button button-text" href="#about">Давайте знакомиться</a>
+                </div>
+            </div>
+            <div class="hero-portrait">
+                <div class="portrait-glow" aria-hidden="true"></div>
+                <div class="portrait-frame">
+                    <img class="profile-photo" src="{{ url_for('static', filename='profile.jpg') }}" alt="Адам Евлоев" width="1320" height="2346" fetchpriority="high">
+                </div>
+                <span class="portrait-caption">Адам Евлоев · Программная инженерия</span>
+            </div>
+            <div class="hero-footer">
+                <p><span class="small-label">Сейчас учусь</span>СПбГУ · 2-й курс</p>
+                <p><span class="small-label">В фокусе</span>Код, алгоритмы и ИИ</p>
+                <a href="#about" class="scroll-link">Ниже — больше</a>
+            </div>
+        </section>
+
+        <div class="container biography-grid">
+            <section id="about" class="about-section" aria-labelledby="about-title">
+                <h2 id="about-title" class="section-label">Знакомство</h2>
+                <p class="section-description">Меня зовут Адам, я из Республики Ингушетия. Учусь в Санкт-Петербургском государственном университете на направлении «Программная инженерия».</p>
+                <p class="muted-text">Увлекаюсь программированием и разработкой SaaS-сервисов, люблю изучать новые технологии. В свободное время путешествую: мне интересно открывать новые места и знакомиться с разными культурами.</p>
+                <ul class="interest-list" aria-label="Мои интересы">
+                    <li>Разработка SaaS</li>
+                    <li>Программирование</li>
+                    <li>Новые технологии</li>
+                    <li>Путешествия</li>
+                </ul>
+            </section>
+            <section id="education" class="education-section" aria-labelledby="education-title">
+                <p class="section-label">Образование</p>
+                <div class="education-card">
+                    <div class="education-card-header">
+                        <span class="university-symbol" aria-hidden="true">СПбГУ</span>
+                        <span class="course-badge">2-й курс</span>
+                    </div>
+                    <h2 id="education-title">Санкт-Петербургский государственный университет</h2>
+                    <p class="education-specialty">Программная инженерия</p>
+                    <div class="education-card-footer"><span class="status-dot" aria-hidden="true"></span> Сейчас учусь</div>
+                </div>
+            </section>
+        </div>
+
+        <section id="skills" class="skills-section" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Навыки</p>
+                        <h2 id="skills-title">Мой набор инструментов<span class="title-dot">.</span></h2>
+                    </div>
+                    <p class="muted-text">То, что использую<br>и продолжаю изучать.</p>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+                        <h3>Программирование</h3>
+                        <p>Языки, с которых начинается решение.</p>
+                        <ul class="technology-list" aria-label="Языки программирования"><li>Python</li><li>C</li><li>Kotlin</li></ul>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon" aria-hidden="true">[ ]</span>
+                        <h3>Веб-разработка</h3>
+                        <p>Структура и визуальный язык веба.</p>
+                        <ul class="technology-list" aria-label="Веб-технологии"><li>HTML</li><li>CSS</li></ul>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon" aria-hidden="true">git</span>
+                        <h3>Инструменты</h3>
+                        <p>Контроль версий, автоматизация и рабочее окружение.</p>
+                        <ul class="technology-list" aria-label="Инструменты разработки">
+                            <li>Git</li>
+                            <li>CI/CD</li>
+                            <li>Linux</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container projects-section" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">Практика</p>
+                    <h2 id="projects-title">Мои проекты<span class="title-dot">.</span></h2>
+                </div>
+                <a class="text-link" href="https://github.com/altrum06?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории на GitHub</a>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card project-featured">
+                    <div class="archive-illustration" aria-hidden="true">
+                        <span class="archive-code">010<br>101</span>
+                        <span class="archive-caption">Huffman coding</span>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-category">Алгоритмы · Сжатие данных</p>
+                        <h3>Архиватор Хаффмана</h3>
+                        <p class="muted-text">Консольный архиватор на C для сжатия и восстановления файлов без потерь. Кодирование Хаффмана, автоматические тесты и проверки в GitHub Actions.</p>
+                        <ul class="technology-list" aria-label="Технологии архиватора">
+                            <li>C</li>
+                            <li>CMake</li>
+                            <li>CMocka</li>
+                            <li>GitHub Actions</li>
+                        </ul>
+                        <a class="text-link" href="https://github.com/altrum06/huffman-arhive" target="_blank" rel="noopener noreferrer">Код архиватора на GitHub</a>
+                    </div>
+                </article>
+                <article class="project-card project-featured">
+                    <div class="platform-illustration" aria-hidden="true">
+                        <span class="platform-monogram">IT</span>
+                        <span class="platform-caption">Веб-платформа</span>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-category">Веб-платформа · Системная интеграция</p>
+                        <h3>IT-инфраструктура для бизнеса</h3>
+                        <p class="muted-text">Разрабатываю сайт компании системной интеграции: каталог услуг по созданию IT-инфраструктуры, формы технических заявок и кабинет сотрудников. Платформа помогает клиентам подобрать решения для серверов, сетей и систем безопасности, а сотрудникам — обрабатывать обращения и управлять контентом.</p>
+                        <ul class="technology-list" aria-label="Технологии веб-платформы">
+                            <li>Next.js</li>
+                            <li>TypeScript</li>
+                            <li>React</li>
+                            <li>PostgreSQL</li>
+                            <li>Prisma</li>
+                        </ul>
+                        <p class="project-status">В разработке</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacts" class="container contacts-section" aria-labelledby="contacts-title">
+            <div class="contacts-panel">
+                <div class="contacts-intro">
+                    <p class="section-label">Контакты</p>
+                    <h2 id="contacts-title">Связаться<br>со мной<span class="contact-dot">.</span></h2>
+                    <p>Связаться со мной можно в Telegram или по электронной почте. Мой код и проекты — на GitHub.</p>
+                </div>
+                <div class="contact-links">
+                    <a class="contact-link" href="https://t.me/Altrum06" target="_blank" rel="noopener noreferrer"><span><span class="contact-label">Telegram</span><span class="contact-value">@Altrum06</span></span></a>
+                    <a class="contact-link" href="mailto:adams.evloeff@yandex.ru"><span><span class="contact-label">Почта</span><span class="contact-value">adams.evloeff@yandex.ru</span></span></a>
+                    <a class="contact-link" href="https://github.com/altrum06" target="_blank" rel="noopener noreferrer"><span><span class="contact-label">GitHub</span><span class="contact-value">github.com/altrum06</span></span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Адам Евлоев <span aria-hidden="true">/</span> Персональный сайт</p>
+            <a href="#home">В начало</a>
+        </div>
+    </footer>
+</body>
+</html>

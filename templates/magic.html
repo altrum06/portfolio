@@ -1,0 +1,73 @@
+{% extends 'magic_base.html' %}
+{% block title %}Behind the Web — MAGIC{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='behind/desk.css') }}">
+{% if user %}<script type="module" src="{{ url_for('static', filename='behind/desktop.mjs') }}"></script>{% endif %}
+{% endblock %}
+{% block content %}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="notice workshop-notice" role="status">{{ message }}</p>
+{% endfor %}
+{% if user %}
+<main class="workshop" id="magic-content" data-csrf="{{ csrf_token() }}">
+    <div class="workshop-heading">
+        <div><p class="eyebrow">МАСТЕРСКАЯ ПОРТФОЛИО</p><h1>Behind the Web</h1></div>
+        <div class="workshop-actions">
+            <button type="button" class="primary-button" id="phone-open">Подключить телефон</button>
+        </div>
+    </div>
+    <div class="workshop-grid">
+        <section class="workshop-stage" aria-label="Рабочая копия портфолио">
+            <div class="stage-bar">
+                <strong id="preview-layout">Копия портфолио</strong>
+                <span id="preview-status" role="status">Загрузка…</span>
+            </div>
+            <div class="stage-toolbar">
+                <label class="preview-size" for="preview-size">Ширина
+                    <select id="preview-size">
+                        <option value="auto">По окну</option>
+                        <option value="tablet">768 пикселей</option>
+                        <option value="phone">390 пикселей</option>
+                    </select>
+                </label>
+                <button type="button" class="quiet-button" id="compare" aria-pressed="false" disabled>Сравнить с оригиналом</button>
+            </div>
+            <div class="stage-nav" aria-label="Разделы копии">
+                <button type="button" data-jump="home">Главная</button>
+                <button type="button" data-jump="about">Обо мне</button>
+                <button type="button" data-jump="education">Учёба</button>
+                <button type="button" data-jump="skills">Навыки</button>
+                <button type="button" data-jump="projects">Проекты</button>
+                <button type="button" data-jump="contacts">Контакты</button>
+                <button type="button" data-jump="workshop-section" hidden>Свой раздел</button>
+            </div>
+            <div class="workshop-viewport">
+                <iframe id="preview" title="Рабочая копия портфолио" src="{{ url_for('magic_preview') }}"></iframe>
+            </div>
+        </section>
+        <aside class="workshop-panel">
+            <div class="panel-top"><h2>Редактор</h2><span id="connection" role="status">Подключение…</span></div>
+            {% include 'magic_controls.html' %}
+        </aside>
+    </div>
+    <dialog id="phone-dialog" aria-labelledby="phone-title">
+        <div class="panel-top"><h2 id="phone-title">Пульт с телефона</h2><form method="dialog"><button class="quiet-button">Закрыть</button></form></div>
+        <p>Открой ссылку на телефоне в той же сети или используй публичный HTTPS-адрес. Подтверди подключение здесь.</p>
+        <img id="pair-qr" width="220" height="220" alt="Одноразовый QR-код подключения" hidden>
+        <p id="pair-message" role="status"></p>
+        <a id="pair-link" class="quiet-button" target="_blank" rel="noopener noreferrer" hidden>Открыть ссылку</a>
+        <button type="button" class="quiet-button" id="pair-new">Создать QR</button>
+        <button type="button" class="primary-button" id="pair-approve" hidden>Подтвердить</button>
+        <button type="button" class="quiet-button" id="pair-disconnect" hidden>Отключить</button>
+    </dialog>
+</main>
+{% else %}
+<main class="magic-page" id="magic-content">
+    <p class="eyebrow">МАСТЕРСКАЯ ПОРТФОЛИО</p>
+    <h1>Behind<br>the Web<span>.</span></h1>
+    <p class="magic-description">Меняй оформление, текст и разделы портфолио в рабочей копии. Проверяй результат в предпросмотре и управляй изменениями с телефона.</p>
+    {% if oauth_ready %}<a class="primary-button" href="{{ url_for('yandex_login') }}">Войти с Яндекс ID</a>
+    {% else %}<button type="button" class="primary-button" disabled>Вход скоро появится</button>{% endif %}
+</main>
+{% endif %}
+{% endblock %}

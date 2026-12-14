@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#060b1b">
+    <title>{% block title %}Магия — Адам Евлоев{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='magic.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#magic-content">Перейти к содержанию</a>
+    <header class="magic-header">
+        <a class="brand" href="{{ url_for('index') }}"><span class="brand-symbol" aria-hidden="true">ae</span> Portfolio<span class="brand-divider" aria-hidden="true">/</span><span class="brand-section">{% block brand_section %}MAGIC{% endblock %}</span></a>
+        <div class="header-actions">
+            {% if user %}
+                <span class="user-name">{{ user.name }} · Яндекс ID</span>
+                <form action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="quiet-button" type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a class="quiet-button" href="{{ url_for('index') }}">На главную</a>
+            {% endif %}
+        </div>
+    </header>
+    {% block content %}{% endblock %}
+</body>
+</html>

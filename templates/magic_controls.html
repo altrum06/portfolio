@@ -1,0 +1,77 @@
+<div id="controls">
+    <nav class="tool-tabs" aria-label="Разделы редактора">
+        <button type="button" data-tab="design" aria-pressed="true">Дизайн</button>
+        <button type="button" data-tab="build" aria-pressed="false">Компоновка</button>
+        <button type="button" data-tab="content" aria-pressed="false">Содержимое</button>
+        <button type="button" data-tab="versions" aria-pressed="false">Версии</button>
+    </nav>
+    <div class="tool-panel action-list" data-panel="build" hidden>
+        <button type="button" data-operation="photo">Переместить фотографию</button>
+        <button type="button" data-operation="section">Добавить или убрать раздел</button>
+        <button type="button" data-operation="decor">Установить или убрать окантовку</button>
+        <button type="button" data-operation="layout">Переместить проекты</button>
+        <button type="button" data-operation="showcase">Собрать витрину проектов</button>
+    </div>
+    <div class="tool-panel" data-panel="content" hidden>
+        <form class="stack-form" id="intro-form">
+            <label for="intro-text">Текст на первом экране</label>
+            <textarea id="intro-text" maxlength="240" rows="3" placeholder="Изучаю, как устроены технологии."></textarea>
+            <p class="form-help">Пустое поле возвращает исходный текст.</p>
+            <button type="submit">Применить вступление</button>
+        </form>
+        <form class="stack-form" id="visibility-form">
+            <fieldset>
+                <legend>Видимые разделы</legend>
+                <label><input type="checkbox" name="education" checked> Образование</label>
+                <label><input type="checkbox" name="skills" checked> Навыки</label>
+                <label><input type="checkbox" name="projects" checked> Проекты</label>
+            </fieldset>
+            <button type="submit">Применить видимость</button>
+        </form>
+        <form class="stack-form" id="section-form">
+            <label for="section-title">Свой раздел</label>
+            <input id="section-title" maxlength="64" placeholder="Например, Сейчас изучаю" required>
+            <textarea id="section-text" maxlength="350" rows="3" aria-label="Текст раздела" placeholder="Текст раздела"></textarea>
+            <button type="submit">Применить свой раздел</button>
+        </form>
+    </div>
+    <div class="tool-panel action-list" data-panel="design">
+        {% for id, label in themes.items() %}
+            <button type="button" class="theme-choice" data-operation="theme" data-argument="{{ id }}">
+                <span class="theme-sample" aria-hidden="true"></span>
+                <span>{{ label }}</span>
+            </button>
+        {% endfor %}
+        <div class="accent-list">
+            <span>Цвет акцента</span>
+            <div class="compact-actions">
+                <button type="button" data-operation="accent" data-argument="standard">Тема</button>
+                <button type="button" data-operation="accent" data-argument="copper">Медь</button>
+                <button type="button" data-operation="accent" data-argument="mint">Мята</button>
+                <button type="button" data-operation="accent" data-argument="violet">Лаванда</button>
+            </div>
+        </div>
+    </div>
+    <div class="tool-panel" data-panel="versions" hidden>
+        <div class="compact-actions">
+            <button type="button" id="undo" data-operation="undo">Шаг назад</button>
+            <button type="button" id="redo" data-operation="redo">Шаг вперёд</button>
+            <button type="button" data-operation="restore">Восстановить оригинал</button>
+        </div>
+        <form class="stack-form" id="version-form">
+            <label for="version-name">Сохранить текущий вид</label>
+            <input id="version-name" maxlength="48" placeholder="Название версии" required>
+            <button type="submit">Сохранить версию</button>
+        </form>
+        <ul class="item-list" id="versions"></ul>
+        <fieldset class="preset-actions">
+            <legend>Файл настроек</legend>
+            <div class="compact-actions">
+                <button type="button" id="export-view">Скачать JSON</button>
+                <button type="button" id="import-view">Импортировать JSON</button>
+            </div>
+            <input type="file" id="view-file" accept=".json,application/json" hidden>
+        </fieldset>
+    </div>
+    <p id="editor-message" role="status"></p>
+</div>

@@ -1,0 +1,14 @@
+{% extends 'magic_base.html' %}
+{% block title %}Пульт мастерской — MAGIC{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='behind/desk.css') }}">
+<script type="module" src="{{ url_for('static', filename='behind/phone.mjs') }}"></script>
+{% endblock %}
+{% block content %}
+<main class="phone-panel" id="magic-content">
+    <p class="eyebrow">BEHIND THE WEB</p>
+    <h1>Пульт мастерской</h1>
+    <p id="connection" role="status">Подключение…</p>
+    {% include 'magic_controls.html' %}
+</main>
+{% endblock %}
